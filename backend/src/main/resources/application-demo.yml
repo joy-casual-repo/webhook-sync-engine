@@ -1,0 +1,15 @@
+# Run with --spring.profiles.active=demo: seeds a tenant whose subscriptions point at
+# the built-in mock receiver, and shortens every delay so failures play out in seconds.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+    placeholders:
+      mockBaseUrl: http://localhost:${server.port}/mock-receiver/webhook
+
+webhook:
+  retry:
+    max-attempts: 4
+    base-delay: 1s
+    max-delay: 10s
+  circuit-breaker:
+    open-duration: 10s
